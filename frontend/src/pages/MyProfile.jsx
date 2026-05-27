@@ -140,6 +140,7 @@ const MyProfile = () => {
         updateData.experience = userData.experience;
         updateData.specialization = userData.specialization;
         updateData.doctorId = userData.doctorIdNo;
+        updateData.about = userData.about || '';
       }
 
       const res = await axios.put(`${import.meta.env.VITE_BACKEND_URL}/api/auth/profile`, updateData, config);
@@ -357,6 +358,23 @@ const MyProfile = () => {
                         />
                       ) : (
                         <p className="text-gray-800 font-medium">{userData.experience || 'Not provided'}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <FiInfo className="text-gray-400 shrink-0 mt-1" size={16} />
+                    <div className="w-full">
+                      <p className="text-[10px] font-bold text-gray-400 uppercase">Doctor Bio</p>
+                      {isEdit ? (
+                        <textarea
+                          value={userData.about || ''}
+                          onChange={(e) => setUserData((prev) => ({ ...prev, about: e.target.value }))}
+                          className="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-primary resize-none min-h-24"
+                          placeholder="Write a short professional bio for patients."
+                        />
+                      ) : (
+                        <p className="text-gray-800 font-medium leading-relaxed">{userData.about || 'Bio will be generated after admin approval.'}</p>
                       )}
                     </div>
                   </div>

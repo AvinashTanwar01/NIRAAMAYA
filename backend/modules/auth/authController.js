@@ -161,7 +161,7 @@ const getAllDoctorsForAdmin = async (req, res) => {
 // Update logged-in user profile
 const updateProfile = async (req, res) => {
     try {
-        const { fullName, phoneNo, address, gender, dateOfBirth, experience, specialization, doctorId, profileImage } = req.body;
+        const { fullName, phoneNo, address, gender, dateOfBirth, experience, specialization, doctorId, profileImage, about } = req.body;
         const user = await User.findById(req.user.id);
         if (!user) return res.status(404).json({ msg: 'User not found' });
 
@@ -176,6 +176,7 @@ const updateProfile = async (req, res) => {
             if (experience) user.experience = experience;
             if (specialization) user.specialization = specialization;
             if (doctorId) user.doctorIdNo = doctorId;
+            if (about !== undefined) user.about = about;
         }
 
         await user.save();

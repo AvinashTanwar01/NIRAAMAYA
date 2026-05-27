@@ -28,6 +28,10 @@ const UserSchema = new mongoose.Schema({
         type: String, 
         required: function() { return this.role === 'Doctor'; } 
     },
+    about: {
+        type: String,
+        default: ''
+    },
     isApproved: { 
         type: Boolean, 
         default: false // Doctors only, default false
