@@ -119,8 +119,8 @@ const Modal = ({ isOpen, onClose, onConfirm, docId }) => {
   ];
 
   return (
-    <div className="fixed inset-0 bg-[#1A1A2E]/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-3xl shadow-xl p-6 w-full max-w-xl relative border border-gray-100 animate-fadeIn">
+    <div className="fixed inset-0 bg-[#1A1A2E]/60 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl p-4 sm:p-6 w-full max-w-xl max-h-[calc(100vh-1.5rem)] overflow-y-auto relative border border-gray-100 animate-fadeIn">
         
         {/* Close Button */}
         <button 
@@ -131,7 +131,7 @@ const Modal = ({ isOpen, onClose, onConfirm, docId }) => {
         </button>
 
         {/* Step Wizard Header */}
-        <div className="flex justify-between items-center mb-8 border-b border-gray-100 pb-4 pr-6">
+        <div className="flex justify-between items-center gap-1 mb-6 sm:mb-8 border-b border-gray-100 pb-4 pr-6 overflow-x-auto">
           {['Date', 'Time', 'Type', 'Confirm'].map((label, idx) => (
             <div key={label} className="flex items-center gap-1.5">
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
@@ -143,7 +143,7 @@ const Modal = ({ isOpen, onClose, onConfirm, docId }) => {
               }`}>
                 {idx + 1}
               </span>
-              <span className={`text-xs font-bold transition-all duration-300 ${
+              <span className={`text-[10px] sm:text-xs font-bold transition-all duration-300 ${
                 step === idx + 1 ? 'text-primary' : 'text-gray-400'
               }`}>
                 {label}
@@ -211,7 +211,7 @@ const Modal = ({ isOpen, onClose, onConfirm, docId }) => {
                 {/* Morning Slots */}
                 <div>
                   <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Morning (9:00 AM - 12:00 PM)</h4>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {morningSlots.map((slot) => {
                       const isBooked = bookedSlots.includes(slot);
                       return (
@@ -237,7 +237,7 @@ const Modal = ({ isOpen, onClose, onConfirm, docId }) => {
                 {/* Afternoon Slots */}
                 <div className="pt-2">
                   <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Afternoon (12:00 PM - 5:00 PM)</h4>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {afternoonSlots.map((slot) => {
                       const isBooked = bookedSlots.includes(slot);
                       return (

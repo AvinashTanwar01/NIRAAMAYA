@@ -16,7 +16,7 @@ const PrescriptionModal = ({ data, closeModal }) => {
 
   return (
     <div className='fixed inset-0 z-50 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 sm:p-6 lg:p-8'>
-      <div className='bg-white rounded-xl shadow-2xl w-full max-w-xl relative transform transition-all scale-100 opacity-100'>
+      <div className='bg-white rounded-xl shadow-2xl w-full max-w-xl max-h-[calc(100vh-1rem)] overflow-y-auto relative transform transition-all scale-100 opacity-100'>
         <button
           className='absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-3xl font-light leading-none z-10'
           onClick={closeModal}
@@ -24,7 +24,7 @@ const PrescriptionModal = ({ data, closeModal }) => {
           &times;
         </button>
 
-        <div className='p-6 sm:p-8 md:p-10'>
+        <div className='p-4 sm:p-8 md:p-10'>
           <div className='flex flex-col items-center justify-center mb-6'>
             <img src={assets.logo} alt='Company Logo' className='w-28 h-auto mb-2' />
             <h2 className='text-3xl font-extrabold text-gray-800 tracking-tight'>Prescription</h2>
@@ -36,9 +36,9 @@ const PrescriptionModal = ({ data, closeModal }) => {
               <h3 className='text-lg font-bold text-blue-800 mb-3 flex items-center'>
                 <FontAwesomeIcon icon={faUser} className='text-blue-600 mr-3 text-xl' /> Patient Information
               </h3>
-              <div className='flex items-center mb-4'>
+              <div className='flex flex-col sm:flex-row sm:items-center mb-4 gap-4'>
                 <img className='w-20 h-20 rounded-full object-cover border-2 border-blue-300 shadow-md' src={data.patientData.image} alt={data.patientData.name} />
-                <div className='ml-5 text-gray-700'>
+                <div className='sm:ml-5 text-gray-700'>
                   <p className='text-xl font-semibold mb-1'>{data.patientData.name}</p>
                   <p className='flex items-center text-sm mb-1'><FontAwesomeIcon icon={faBirthdayCake} className='text-blue-500 mr-2' /> DOB: {data.patientData.DOB}</p>
                   <p className='flex items-center text-sm'><FontAwesomeIcon icon={faPhone} className='text-blue-500 mr-2' /> Phone: {data.patientData.phone}</p>

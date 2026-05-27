@@ -28,7 +28,7 @@ const App = () => {
 
   return (
     
-    <div className='mx-4 sm:mx-[3%]'>
+    <div className='w-full max-w-[1440px] mx-auto px-3 sm:px-[3%] overflow-x-hidden'>
 
       <Navbar loggedIn={loggedIn} />
 

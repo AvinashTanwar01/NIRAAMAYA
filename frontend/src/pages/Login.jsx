@@ -55,8 +55,8 @@ const Login = ({ setLoggedIn }) => {
     };
 
     return (
-        <div className="flex justify-center items-center min-h-screen bg-slate-50 p-4 font-sans">
-            <div className="flex flex-col md:flex-row bg-white border border-slate-200 rounded-3xl shadow-sm text-gray-800 w-full max-w-4xl overflow-hidden h-[85vh] md:h-[70vh]">
+        <div className="flex justify-center items-center min-h-screen bg-slate-50 p-3 sm:p-4 font-sans">
+            <div className="flex flex-col md:flex-row bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-sm text-gray-800 w-full max-w-4xl overflow-hidden min-h-[auto] md:min-h-[70vh]">
                 
                 {/* Left Side: Branding Teal Panel */}
                 <div className="hidden md:flex w-1/2 bg-gradient-to-br from-primary to-primary-light text-white p-12 flex-col justify-between">
@@ -85,7 +85,7 @@ const Login = ({ setLoggedIn }) => {
                 </div>
 
                 {/* Right Side: Form Card */}
-                <div className="w-full md:w-1/2 p-8 flex flex-col justify-between bg-white h-full">
+                <div className="w-full md:w-1/2 p-5 sm:p-8 flex flex-col justify-between bg-white h-full">
                     <div>
                         <div className="mb-6">
                             <h3 className="text-xl font-bold text-gray-800 tracking-tight">Welcome Back</h3>

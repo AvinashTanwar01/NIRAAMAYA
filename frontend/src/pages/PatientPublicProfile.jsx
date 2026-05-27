@@ -3,10 +3,6 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { assets } from '../assets/assets';
 
-const hasPrescription = (prescription) => {
-  return Boolean(prescription?.problems || prescription?.medicines?.length);
-};
-
 const PatientPublicProfile = () => {
   const { uniqueId } = useParams();
   const [patient, setPatient] = useState(null);
@@ -63,18 +59,39 @@ const PatientPublicProfile = () => {
                   <p><span className="font-semibold">Type:</span> {appointment.appointmentType}</p>
                 </div>
 
-                {hasPrescription(appointment.prescription) && (
-                  <div className="mt-4 bg-green-50 border border-green-200 rounded-md p-4">
-                    <p className="font-semibold text-green-800">Prescription</p>
-                    {appointment.prescription.problems && (
-                      <p className="mt-2 text-sm text-gray-700"><span className="font-semibold">Problems:</span> {appointment.prescription.problems}</p>
+                {appointment.prescription?.problems && (
+                  <div className='mt-3 bg-blue-50 border border-blue-200 rounded-lg p-3'>
+                    <p className='font-semibold text-blue-800 text-sm mb-1'>Prescription</p>
+                    <p className='text-sm'>
+                      <span className='font-semibold'>Problems:</span> {appointment.prescription.problems}
+                    </p>
+                    {appointment.prescription.medicines?.length > 0 && (
+                      <div className='mt-2 space-y-2'>
+                        {appointment.prescription.medicines.map((med, i) => (
+                          <div key={i} className='text-sm border-t border-blue-100 pt-2'>
+                            <p className='font-semibold text-gray-800'>{med.name} {med.dosage && `- ${med.dosage}`}</p>
+                            {med.instructions && <p className='text-gray-600'>{med.instructions}</p>}
+                            {med.startDate && <p className='text-gray-500 text-xs'>{med.startDate}{med.endDate && ` to ${med.endDate}`}</p>}
+                          </div>
+                        ))}
+                      </div>
                     )}
-                    <div className="mt-3 grid gap-2">
-                      {appointment.prescription.medicines?.map((medicine, index) => (
-                        <div key={`${medicine.name}-${index}`} className="text-sm text-gray-700">
-                          <p className="font-semibold">{medicine.name} {medicine.dosage && `- ${medicine.dosage}`}</p>
-                          <p>{medicine.instructions}</p>
-                          <p>{medicine.startDate} {medicine.endDate && `to ${medicine.endDate}`}</p>
+                  </div>
+                )}
+
+                {!appointment.prescription?.problems && !appointment.prescription?.medicines?.length && (
+                  <p className='text-xs text-gray-400 mt-2 italic'>No prescription added for this appointment</p>
+                )}
+
+                {appointment.prescription?.medicines?.length > 0 && !appointment.prescription?.problems && (
+                  <div className='mt-3 bg-blue-50 border border-blue-200 rounded-lg p-3'>
+                    <p className='font-semibold text-blue-800 text-sm mb-1'>Prescription</p>
+                    <div className='mt-2 space-y-2'>
+                      {appointment.prescription.medicines.map((med, i) => (
+                        <div key={i} className='text-sm border-t border-blue-100 pt-2 first:border-t-0 first:pt-0'>
+                          <p className='font-semibold text-gray-800'>{med.name} {med.dosage && `- ${med.dosage}`}</p>
+                          {med.instructions && <p className='text-gray-600'>{med.instructions}</p>}
+                          {med.startDate && <p className='text-gray-500 text-xs'>{med.startDate}{med.endDate && ` to ${med.endDate}`}</p>}
                         </div>
                       ))}
                     </div>

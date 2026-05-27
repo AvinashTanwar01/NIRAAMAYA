@@ -89,7 +89,7 @@ const Chatbot = () => {
   }, [userData]);
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
+    <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50">
       <CSSTransition nodeRef={buttonRef} in={isButtonVisible} timeout={400} classNames="fade" unmountOnExit>
         <div
           ref={buttonRef}
@@ -110,7 +110,7 @@ const Chatbot = () => {
       >
         <div
           ref={chatWindowRef}
-          className="w-96 h-[30rem] bg-white rounded-lg shadow-xl flex flex-col transition-all duration-500 ease-in-out transform origin-bottom"
+          className="w-[calc(100vw-1.5rem)] sm:w-96 h-[min(30rem,calc(100vh-2rem))] bg-white rounded-lg shadow-xl flex flex-col transition-all duration-500 ease-in-out transform origin-bottom"
         >
           <div className="bg-teal-700 p-4 flex justify-between items-center text-white rounded-t-lg">
             <span className="font-semibold text-lg">MediBot</span>

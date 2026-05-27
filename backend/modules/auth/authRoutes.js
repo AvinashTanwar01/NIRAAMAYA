@@ -3,6 +3,7 @@ const multer = require('multer');
 const { profileStorage } = require('../../config/cloudinary');
 const authMiddleware = require('../../middleware/authMiddleware');
 const Appointment = require('../../models/Appointment'); // for legacy custom queries
+const User = require('../../models/User');
 
 // Controller imports
 const {
@@ -57,6 +58,69 @@ router.post('/upload-image', upload.single('image'), uploadImage);
 router.post('/hashurl/:uniqueId', updateHashUrl);
 router.get('/doctors-list', getDoctorsList);
 router.get('/admin/doctors', authMiddleware, getAllDoctorsForAdmin);
+router.get('/notifications', authMiddleware, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
+        if (!user) return res.status(404).json({ msg: 'User not found' });
+
+        let notifications = [];
+
+        if (user.role === 'Patient') {
+            const appointments = await Appointment.find({
+                patientId: user.uniqueId
+            }).sort({ _id: -1 }).limit(20);
+
+            notifications = appointments.map(a => {
+                let message = '';
+                let type = 'info';
+                if (a.approval === true && !a.completionStatus) {
+                    message = `Your appointment on ${a.appointmentDate} at ${a.appointmentTime} has been approved`;
+                    type = 'success';
+                } else if (a.approval === false) {
+                    message = `Your appointment on ${a.appointmentDate} has been rejected`;
+                    type = 'error';
+                } else if (a.completionStatus === true) {
+                    message = `Appointment on ${a.appointmentDate} completed`;
+                    type = 'completed';
+                } else {
+                    message = `Appointment scheduled for ${a.appointmentDate} at ${a.appointmentTime} - pending approval`;
+                    type = 'pending';
+                }
+                return { message, type, date: a.appointmentDate, time: a.appointmentTime, meetingId: a.meetingId };
+            });
+        }
+
+        if (user.role === 'Doctor') {
+            const appointments = await Appointment.find({
+                doctorId: user.doctorIdNo
+            }).sort({ _id: -1 }).limit(20);
+
+            notifications = appointments.map(a => {
+                let message = '';
+                let type = 'info';
+                if (a.completionStatus === true) {
+                    message = `Appointment with ${a.fullName} on ${a.appointmentDate} completed`;
+                    type = 'completed';
+                } else if (a.approval === true) {
+                    message = `Upcoming appointment with ${a.fullName} on ${a.appointmentDate} at ${a.appointmentTime}`;
+                    type = 'success';
+                } else if (a.approval === false) {
+                    message = `You rejected appointment from ${a.fullName} on ${a.appointmentDate}`;
+                    type = 'error';
+                } else {
+                    message = `New appointment request from ${a.fullName} on ${a.appointmentDate} at ${a.appointmentTime}`;
+                    type = 'pending';
+                }
+                return { message, type, date: a.appointmentDate, time: a.appointmentTime, meetingId: a.meetingId };
+            });
+        }
+
+        res.json(notifications);
+    } catch (err) {
+        console.error('Notifications error:', err.message);
+        res.status(500).json({ msg: 'Server error' });
+    }
+});
 
 // ==========================================
 // Backwards Compatibility Endpoints

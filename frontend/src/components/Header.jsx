@@ -58,7 +58,7 @@ const Header = () => {
   return (
     <div className="w-full flex flex-col gap-8 mb-12">
       {/* Hero Header Slider Container */}
-      <div className="relative w-full h-[65vh] md:h-[55vh] rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-[#0F6E56]"> 
+      <div className="relative w-full min-h-[560px] sm:min-h-[500px] md:h-[55vh] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-[#0F6E56]"> 
         {/* Background Image Slider Section */}
         <div className="absolute inset-0 z-0">
           <img
@@ -71,12 +71,12 @@ const Header = () => {
         </div>
 
         {/* Content Section Overlay */}
-        <div className="absolute inset-0 z-10 flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 md:px-16 lg:px-20 text-white py-8">
-          <div className="md:w-3/5 flex flex-col items-start justify-center gap-5 text-left">
+        <div className="absolute inset-0 z-10 flex flex-col md:flex-row items-center justify-center md:justify-between px-5 sm:px-12 md:px-16 lg:px-20 text-white py-8">
+          <div className="md:w-3/5 flex flex-col items-start justify-center gap-4 sm:gap-5 text-left">
             <span className="bg-primary-light/35 border border-primary-light/50 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-primary-bg">
               Verify and Connect
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
               Your Health, <br className="hidden sm:block" />Our Priority
             </h1>
             <p className="text-base md:text-lg text-primary-bg font-light max-w-xl">
@@ -128,7 +128,7 @@ const Header = () => {
 
       {/* Dynamic Stats Row beneath Hero */}
       <div className="w-full bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
-        <div className="grid grid-cols-3 gap-4 divide-x divide-gray-100 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:divide-x divide-gray-100 text-center">
           <div className="flex flex-col justify-center items-center">
             <span className="text-3xl sm:text-4xl font-extrabold text-primary">{stats.doctorsCount}+</span>
             <span className="text-xs sm:text-sm text-gray-500 font-medium mt-1">Verified Doctors</span>

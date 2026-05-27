@@ -104,8 +104,8 @@ const SignUp = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-slate-50 p-4 font-sans">
-      <div className="flex flex-col md:flex-row bg-white border border-slate-200 rounded-3xl shadow-sm text-gray-800 w-full max-w-4xl overflow-hidden h-[85vh] md:h-[75vh]">
+    <div className="flex justify-center items-center min-h-screen bg-slate-50 p-3 sm:p-4 font-sans">
+      <div className="flex flex-col md:flex-row bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-sm text-gray-800 w-full max-w-4xl overflow-hidden min-h-[auto] md:min-h-[75vh]">
         
         {/* Left Side: Branding Teal Panel */}
         <div className="hidden md:flex w-1/2 bg-gradient-to-br from-[#0F6E56] to-[#1D9E75] text-white p-12 flex-col justify-between">
@@ -134,7 +134,7 @@ const SignUp = () => {
         </div>
 
         {/* Right Side: Step-by-Step Form Panel */}
-        <div className="w-full md:w-1/2 p-8 overflow-y-auto bg-white flex flex-col justify-between h-full">
+        <div className="w-full md:w-1/2 p-5 sm:p-8 overflow-y-auto bg-white flex flex-col justify-between h-full max-h-[calc(100vh-1.5rem)] md:max-h-none">
           <div>
             {/* Header and Progress Indicator */}
             <div className="mb-6 flex justify-between items-center">
@@ -219,7 +219,7 @@ const SignUp = () => {
 
               {/* STEP 2: Personal details */}
               {step === 2 && (
-                <div className="space-y-3.5 animate-fadeIn max-h-[42vh] overflow-y-auto pr-1">
+                <div className="space-y-3.5 animate-fadeIn max-h-[55vh] md:max-h-[42vh] overflow-y-auto pr-1">
                   
                   {/* Input: Full name */}
                   <div>
@@ -305,7 +305,7 @@ const SignUp = () => {
 
               {/* STEP 3: Credentials and Uploads */}
               {step === 3 && (
-                <div className="space-y-3.5 animate-fadeIn max-h-[42vh] overflow-y-auto pr-1">
+                <div className="space-y-3.5 animate-fadeIn max-h-[55vh] md:max-h-[42vh] overflow-y-auto pr-1">
                   
                   {/* Email */}
                   <div>
@@ -385,7 +385,7 @@ const SignUp = () => {
                   {/* Doctor Specific Info */}
                   {formData.role === 'Doctor' && (
                     <div className="space-y-3.5 border-t border-gray-100 pt-4 mt-2">
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <label htmlFor="experience" className="block text-xs font-bold text-gray-400 uppercase mb-1">Exp (Years)</label>
                           <input

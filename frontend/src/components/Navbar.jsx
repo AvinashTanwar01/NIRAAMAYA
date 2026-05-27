@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { assets } from '../assets/assets';
 import { NavLink, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { FiMenu, FiX, FiBell } from 'react-icons/fi';
+import { FiMenu, FiX } from 'react-icons/fi';
 
 const Navbar = ({ loggedIn }) => {
   const [userData, setUserData] = useState(null); 
@@ -11,6 +11,10 @@ const Navbar = ({ loggedIn }) => {
   const [token, setToken] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [showNotif, setShowNotif] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const notifRef = useRef(null);
 
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
@@ -63,6 +67,38 @@ const Navbar = ({ loggedIn }) => {
 
     fetchProfile();
   }, [token]);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!loggedIn || !token) return undefined;
+
+    const fetchNotifications = async () => {
+      try {
+        const res = await axios.get(
+          `${import.meta.env.VITE_BACKEND_URL}/api/auth/notifications`,
+          { headers: { 'x-auth-token': token } }
+        );
+        setNotifications(res.data || []);
+        setUnreadCount((res.data || []).length);
+      } catch (err) {
+        console.error('Error fetching notifications:', err);
+      }
+    };
+
+    fetchNotifications();
+    const interval = setInterval(fetchNotifications, 30000);
+    return () => clearInterval(interval);
+  }, [loggedIn]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setShowNotif(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const getInitials = (name) => {
     if (!name) return 'U';
@@ -124,11 +160,63 @@ const Navbar = ({ loggedIn }) => {
           <div className="hidden md:flex items-center gap-4">
             {token ? (
               <div className="flex items-center gap-4 relative">
-                {/* Notification Bell (Only for Patients) */}
-                {userData?.role === 'Patient' && (
-                  <button className="text-gray-500 hover:text-primary transition duration-200">
-                    <FiBell size={20} />
-                  </button>
+                {loggedIn && (
+                  <div className='relative' ref={notifRef}>
+                    <button
+                      onClick={() => { setShowNotif(!showNotif); setUnreadCount(0); }}
+                      className='relative p-2 rounded-full hover:bg-gray-100 transition-all'
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                      </svg>
+                      {unreadCount > 0 && (
+                        <span className='absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center'>
+                          {unreadCount > 9 ? '9+' : unreadCount}
+                        </span>
+                      )}
+                    </button>
+
+                    {showNotif && (
+                      <div className='absolute right-0 top-12 w-80 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden'>
+                        <div className='px-4 py-3 border-b border-gray-100 flex items-center justify-between'>
+                          <p className='font-semibold text-gray-800 text-sm'>Notifications</p>
+                          <span className='text-xs text-gray-400'>{notifications.length} total</span>
+                        </div>
+                        <div className='max-h-96 overflow-y-auto'>
+                          {notifications.length === 0 ? (
+                            <div className='p-6 text-center'>
+                              <p className='text-gray-400 text-sm'>No notifications yet</p>
+                            </div>
+                          ) : (
+                            notifications.map((n, i) => (
+                              <div
+                                key={`${n.meetingId || 'notification'}-${i}`}
+                                className={`px-4 py-3 border-b border-gray-50 hover:bg-gray-50 transition-all ${
+                                  i === 0 ? 'bg-teal-50' : ''
+                                }`}
+                              >
+                                <div className='flex items-start gap-3'>
+                                  <span className='text-lg mt-0.5'>
+                                    {n.type === 'success' ? 'OK'
+                                      : n.type === 'error' ? '!'
+                                      : n.type === 'completed' ? '+'
+                                      : '...'}
+                                  </span>
+                                  <div className='flex-1'>
+                                    <p className='text-sm text-gray-700 leading-snug'>{n.message}</p>
+                                    <p className='text-xs text-gray-400 mt-1'>{n.date} {n.time && `at ${n.time}`}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                        <div className='px-4 py-2 border-t border-gray-100 text-center'>
+                          <p className='text-xs text-gray-400'>Updates every 30 seconds</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 )}
 
                 {/* Profile dropdown trigger */}
@@ -230,7 +318,66 @@ const Navbar = ({ loggedIn }) => {
           </div>
 
           {/* Mobile hamburger menu button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            {token && loggedIn && (
+              <div className='relative' ref={notifRef}>
+                <button
+                  onClick={() => { setShowNotif(!showNotif); setUnreadCount(0); }}
+                  className='relative p-2 rounded-full hover:bg-gray-100 transition-all'
+                  aria-label='Open notifications'
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  </svg>
+                  {unreadCount > 0 && (
+                    <span className='absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center'>
+                      {unreadCount > 9 ? '9+' : unreadCount}
+                    </span>
+                  )}
+                </button>
+
+                {showNotif && (
+                  <div className='absolute right-0 top-12 w-[calc(100vw-1.5rem)] max-w-80 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden'>
+                    <div className='px-4 py-3 border-b border-gray-100 flex items-center justify-between'>
+                      <p className='font-semibold text-gray-800 text-sm'>Notifications</p>
+                      <span className='text-xs text-gray-400'>{notifications.length} total</span>
+                    </div>
+                    <div className='max-h-80 overflow-y-auto'>
+                      {notifications.length === 0 ? (
+                        <div className='p-6 text-center'>
+                          <p className='text-gray-400 text-sm'>No notifications yet</p>
+                        </div>
+                      ) : (
+                        notifications.map((n, i) => (
+                          <div
+                            key={`${n.meetingId || 'mobile-notification'}-${i}`}
+                            className={`px-4 py-3 border-b border-gray-50 hover:bg-gray-50 transition-all ${
+                              i === 0 ? 'bg-teal-50' : ''
+                            }`}
+                          >
+                            <div className='flex items-start gap-3'>
+                              <span className='text-xs mt-1 font-bold text-primary'>
+                                {n.type === 'success' ? 'OK'
+                                  : n.type === 'error' ? '!'
+                                  : n.type === 'completed' ? '+'
+                                  : '...'}
+                              </span>
+                              <div className='flex-1 min-w-0'>
+                                <p className='text-sm text-gray-700 leading-snug break-words'>{n.message}</p>
+                                <p className='text-xs text-gray-400 mt-1'>{n.date} {n.time && `at ${n.time}`}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                    <div className='px-4 py-2 border-t border-gray-100 text-center'>
+                      <p className='text-xs text-gray-400'>Updates every 30 seconds</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
             <button
               onClick={() => setShowMobileMenu(!showMobileMenu)}
               className="text-gray-600 hover:text-primary p-2 focus:outline-none"

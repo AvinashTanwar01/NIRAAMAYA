@@ -79,8 +79,8 @@ const HealthCard = ({ userData, closeModal }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-[#1A1A2E]/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
-      <div className="bg-white rounded-3xl p-6 shadow-xl max-w-md w-full relative border border-gray-100 animate-fadeIn">
+    <div className="fixed inset-0 bg-[#1A1A2E]/60 backdrop-blur-sm flex justify-center items-center z-50 p-3 sm:p-4">
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl max-w-md w-full max-h-[calc(100vh-1.5rem)] overflow-y-auto relative border border-gray-100 animate-fadeIn">
         {/* Close Button */}
         <button 
           onClick={closeModal} 
@@ -115,7 +115,7 @@ const HealthCard = ({ userData, closeModal }) => {
           </div>
 
           {/* Card Body */}
-          <div className="p-5 flex gap-4 border-b border-gray-100">
+          <div className="p-4 sm:p-5 flex gap-3 sm:gap-4 border-b border-gray-100">
             {userData.profileImage ? (
               <img
                 className="w-24 h-24 rounded-xl object-cover border border-gray-100 shrink-0 bg-primary-bg"

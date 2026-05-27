@@ -45,8 +45,8 @@ const AddPrescription = ({ data, closeModal, onSaved }) => {
   };
 
   return (
-    <div className='fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50'>
-      <div className='bg-white rounded-lg shadow-lg w-full max-w-3xl relative flex flex-col h-[80%] max-h-[90vh]'>
+    <div className='fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 p-3 sm:p-4'>
+      <div className='bg-white rounded-lg shadow-lg w-full max-w-3xl relative flex flex-col h-[min(90vh,44rem)] max-h-[90vh]'>
         <button
           className='absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl'
           onClick={closeModal}
@@ -54,16 +54,16 @@ const AddPrescription = ({ data, closeModal, onSaved }) => {
           &times;
         </button>
 
-        <div className='flex-1 overflow-y-auto p-6'>
+        <div className='flex-1 overflow-y-auto p-4 sm:p-6'>
           <div className='flex items-center justify-center mb-4'>
             <img src={assets.logo} alt='Company Logo' className='w-24 h-auto' />
           </div>
 
           <h2 className='text-xl font-semibold mb-4'>Add Prescription</h2>
 
-          <div className='flex items-center mb-4 p-4 border border-gray-300 rounded-lg'>
+          <div className='flex flex-col sm:flex-row sm:items-center mb-4 p-4 border border-gray-300 rounded-lg gap-3'>
             <img className='w-16 h-16 rounded-full object-cover' src={data?.patientImage || assets.profile_pic} alt={data?.fullName} />
-            <div className='ml-4 grid gap-1'>
+            <div className='sm:ml-4 grid gap-1'>
               <p className='text-lg font-semibold'>{data?.fullName}</p>
               <p><FontAwesomeIcon icon={faBirthdayCake} className='text-gray-500 mr-2' />DOB: {data?.dateOfBirth ? new Date(data.dateOfBirth).toLocaleDateString() : 'N/A'}</p>
               <p><FontAwesomeIcon icon={faPhone} className='text-gray-500 mr-2' />Phone: {data?.phoneNo || 'N/A'}</p>
@@ -113,7 +113,7 @@ const AddPrescription = ({ data, closeModal, onSaved }) => {
                   onChange={(e) => handleMedicineChange(index, 'instructions', e.target.value)}
                   placeholder='Instructions'
                 />
-                <div className='flex items-center gap-2 mt-2'>
+                <div className='flex flex-col sm:flex-row sm:items-center gap-2 mt-2'>
                   <FontAwesomeIcon icon={faPills} className='text-gray-500' />
                   <input
                     type='date'
